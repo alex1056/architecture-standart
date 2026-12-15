@@ -62,6 +62,7 @@ Rel(back, abs, "Согласование ставок и подтвержден�
 Rel(creditDepartment, abs, "Актуализация ставок и оценка рисков (UC5)")
 
 ' === ИНТЕГРАЦИИ САЙТА И КЦ ===
+Rel(site, dataAdapter, "Получение актуальных общих ставок по депозитам (UC1)", "REST / JSON")
 Rel(site, callCenter, "Передача заявки клиента (UC2)", "HTTPS / API")
 BiRel(callCenter, newClient, "Звонок клиенту и согласование спец. условий (UC3)")
 Rel(callCenter, abs, "Передача заявки с зафиксированными условиями (UC3)", "API")
@@ -95,3 +96,4 @@ Rel(abs, absDb, "Чтение и запись сделок, счетов и ст
 Rel(smsMs, smsGw, "Отправка СМС клиенту (UC4, UC6)", "HTTPS / API")
 
 @enduml
+
