@@ -1,0 +1,97 @@
+@startuml
+title Банк Стандарт — Диаграмма контейнеров (Решение / To-Be)
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+LAYOUT_TOP_DOWN()
+LAYOUT_WITH_LEGEND()
+
+' Акторы (участники из Use Cases)
+Person(newClient, "Новый клиент", "UC1, UC2, UC7")
+Person(client, "Действующий клиент", "UC4")
+Person(front, "Фронт-офис", "UC5, UC7")
+Person(back, "Бэк-офис", "UC5, UC6")
+Person(creditDepartment, "Отдел кредитования", "UC5")
+
+' Внешние системы
+System_Ext(callCenter, "ПО кол-центра", "Прием и обработка заявок с сайта (UC3)")
+System_Ext(smsGw, "СМС-шлюз", "Внешний провайдер отправки СМС (UC4, UC6)")
+
+System_Boundary(bank, "Банк Стандарт") {
+
+    ' 3) Сайт
+    Container(site, "Корпоративный сайт", "Web App, HTTPS", "Витрина ставок и форма заявки (UC1, UC2)")
+
+    ' 1) И-банк
+    Boundary(ibankBoundary, "Интернет-банк") {
+        Container(ibank, "Интернет-банк", "Web / Mobile / Backend, HTTPS", "UI с дизайн-системой, подача заявки на депозит и платежи (UC4)")
+    }
+
+    ' 2) Депозитный сервис
+    Container(depositMs, "Депозитный сервис", "Microservice, REST", "Прием заявок из И-банка, проверка кодов, запрос ставок")
+
+    ' 5) Общий адаптер данных + БД
+    Container(dataAdapter, "Общий адаптер данных", "Microservice, REST", "Кеширование ставок и справочных данных из АБС (<1 сек)")
+    ContainerDb(adapterDb, "БД кеша (справочники и ставки)", "MS SQL / Oracle", "Хранение актуальных/персональных ставок и справочников")
+
+    ' 6) СМС микросервис
+    Container(smsMs, "СМС-микросервис", "Microservice", "Генерация кодов и отправка уведомлений (вместо ядра АБС)")
+
+    ' 10) 4 очереди (Apache Kafka)
+    Boundary(kafkaBoundary, "Apache Kafka (Брокер сообщений)") {
+        ContainerQueue(qDepositApps, "Очередь заявок на депозит", "Kafka Topic", "Буферизация заявок из Депозитного сервиса в АБС")
+        ContainerQueue(qRefData, "Очередь справочников и ставок", "Kafka Topic", "События обновления ставок и справочников из АБС")
+        ContainerQueue(qAbsSms, "Очередь СМС из АБС", "Kafka Topic", "Уведомления об утверждении ставки и открытии депозита")
+        ContainerQueue(qDepositSms, "Очередь СМС из Депозитного сервиса", "Kafka Topic", "СМС-коды подтверждения заявки в И-банке")
+    }
+
+    ' 8) АБС и 9) БД Oracle
+    Boundary(absBoundary, "АБС (Ядро и модуль депозитов)") {
+        Container(abs, "АБС", "Core Banking + Модуль ставок", "Учет счетов, ролевое согласование ставок и подтверждение заявок (UC5, UC6, UC7)")
+        ContainerDb(absDb, "БД Oracle", "Oracle DB", "Основная БД АБС (вертикальное масштабирование, прямой доступ из И-банка запрещен)")
+    }
+}
+
+' === ВЗАИМОДЕЙСТВИЯ ПОЛЬЗОВАТЕЛЕЙ ===
+Rel(newClient, site, "Просмотр ставок и подача заявки (UC1, UC2)", "HTTPS")
+Rel(newClient, front, "Личная идентификация в отделении (UC7)")
+Rel(client, ibank, "Просмотр персональных ставок и открытие депозита (UC4)", "HTTPS")
+
+Rel(front, abs, "Просмотр ставок и ввод данных идентификации (UC5, UC7)")
+Rel(back, abs, "Согласование ставок и подтверждение заявок (UC5, UC6)")
+Rel(creditDepartment, abs, "Актуализация ставок и оценка рисков (UC5)")
+
+' === ИНТЕГРАЦИИ САЙТА И КЦ ===
+Rel(site, callCenter, "Передача заявки клиента (UC2)", "HTTPS / API")
+BiRel(callCenter, newClient, "Звонок клиенту и согласование спец. условий (UC3)")
+Rel(callCenter, abs, "Передача заявки с зафиксированными условиями (UC3)", "API")
+
+' === ИНТЕГРАЦИИ И-БАНКА И НОВЫХ СЕРВИСОВ ===
+Rel(ibank, depositMs, "Запрос ставок и подача заявки на депозит (UC4)", "REST / JSON")
+Rel(ibank, dataAdapter, "Быстрое получение справочников для платежей (<1 сек)", "REST / JSON")
+Rel(depositMs, dataAdapter, "Запрос актуальных и персональных ставок", "REST / JSON")
+
+Rel(dataAdapter, adapterDb, "Чтение и обновление кеша", "SQL")
+
+' === ПОТОКИ ЧЕРЕЗ 4 ОЧЕРЕДИ KAFKA ===
+' Очередь 1: Микросервис 2 -> АБС
+Rel(depositMs, qDepositApps, "Публикация заявки на депозит", "Kafka Producer")
+Rel(qDepositApps, abs, "Вычитывание заявок в спокойном темпе", "Kafka Consumer")
+
+' Очередь 2: АБС -> Микросервис 5 (Общий адаптер)
+Rel(abs, qRefData, "Публикация обновленных ставок и справочников", "Kafka Producer")
+Rel(qRefData, dataAdapter, "Обновление данных для кеша", "Kafka Consumer")
+
+' Очередь 3: АБС -> СМС микросервис
+Rel(abs, qAbsSms, "События: ставка утверждена / депозит открыт (UC6)", "Kafka Producer")
+Rel(qAbsSms, smsMs, "Чтение задач на отправку СМС", "Kafka Consumer")
+
+' Очередь 4: Микросервис 2 -> СМС микросервис
+Rel(depositMs, qDepositSms, "Запрос на отправку СМС-кода подтверждения (UC4)", "Kafka Producer")
+Rel(qDepositSms, smsMs, "Чтение задач на отправку СМС-кодов", "Kafka Consumer")
+
+' === ВНУТРЕННИЕ И ВНЕШНИЕ ИНТЕГРАЦИИ АБС И СМС ===
+Rel(abs, absDb, "Чтение и запись сделок, счетов и ставок", "SQL")
+Rel(smsMs, smsGw, "Отправка СМС клиенту (UC4, UC6)", "HTTPS / API")
+
+@enduml
