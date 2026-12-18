@@ -1,0 +1,37 @@
+@startuml
+title Банк Стандарт — Диаграмма контейнеров (Передача ставок в КЦ / MVP)
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+LAYOUT_TOP_DOWN()
+LAYOUT_WITH_LEGEND()
+
+Person(internalCcAgent, "Сотрудник внутреннего КЦ", "Консультирует по ставкам (UC1)")
+Person_Ext(partnerCcAgent, "Сотрудник партнёрского КЦ", "Консультирует по ставкам (UC2)")
+
+System_Ext(internalCcSoft, "ПО внутреннего кол-центра", "Система операторов КЦ (REST API)")
+System_Ext(partnerCcSoft, "ПО партнёрского кол-центра", "Внешняя система (только файловый обмен)")
+
+System_Boundary(bank, "Банк Стандарт") {
+    Container(abs, "АБС", "Core Banking + Модуль ставок", "Первоисточник утверждённых ставок")
+    ContainerQueue(qRefData, "Очередь ставок (Kafka)", "Apache Kafka Topic", "События обновления ставок из АБС")
+    Container(dataAdapter, "Общий адаптер данных", "Microservice (REST + SFTP)", "Кеш ставок, REST API и выгрузка файлов")
+    ContainerDb(adapterDb, "БД кеша ставок", "MS SQL / Oracle", "Хранение актуальных ставок")
+    Container(sftpServer, "SFTP-сервер", "OpenSSH / SFTP (DMZ)", "Защищённый обмен файлами по SSH-ключам")
+}
+
+' Поток обновления ставок
+Rel(abs, qRefData, "Публикация новых ставок", "Kafka Producer")
+Rel(qRefData, dataAdapter, "Чтение обновлений", "Kafka Consumer")
+Rel(dataAdapter, adapterDb, "Обновление кеша", "SQL")
+
+' Поток 1: Внутренний КЦ (UC1)
+Rel(internalCcSoft, dataAdapter, "Периодический запрос ставок (UC1)", "HTTPS / REST")
+Rel(internalCcAgent, internalCcSoft, "Просмотр ставок (UC1)")
+
+' Поток 2: Партнёрский КЦ (UC2)
+Rel(dataAdapter, sftpServer, "Выгрузка файла со ставками (UC2)", "SFTP")
+Rel(partnerCcSoft, sftpServer, "Скачивание файла со ставками (UC2)", "SFTP")
+Rel(partnerCcAgent, partnerCcSoft, "Просмотр ставок (UC2)")
+
+@enduml

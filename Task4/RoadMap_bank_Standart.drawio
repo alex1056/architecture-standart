@@ -1,0 +1,157 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36">
+  <diagram id="1zcTAVt1k4KSup7FvAfL" name="Roadmap">
+    <mxGraphModel dx="6727" dy="5263" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3300" pageHeight="2339" math="0" shadow="0">
+      <root>
+        <mxCell id="3D7FDG2aXA9G618_Kong-0" />
+        <mxCell id="3D7FDG2aXA9G618_Kong-1" parent="3D7FDG2aXA9G618_Kong-0" />
+        <mxCell id="wGroBH12Sy7-OgBsN0fJ-2" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#fff2cc;strokeColor=none;fontSize=24;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=5;rounded=0;" value="" vertex="1">
+          <mxGeometry height="180" width="3220" x="-2500" y="-720" as="geometry" />
+        </mxCell>
+        <mxCell id="wGroBH12Sy7-OgBsN0fJ-4" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#fff2cc;strokeColor=none;fontSize=24;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=5;rounded=0;" value="" vertex="1">
+          <mxGeometry height="196.8" width="3220" x="-2500" y="-1146.8" as="geometry" />
+        </mxCell>
+        <mxCell id="wGroBH12Sy7-OgBsN0fJ-5" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=5;rounded=0;" value="T1 - Разработка модуля ставок по депозитам" vertex="1">
+          <mxGeometry height="74.4" width="390" x="-2480" y="-1120" as="geometry" />
+        </mxCell>
+        <mxCell id="wGroBH12Sy7-OgBsN0fJ-6" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" value="&lt;span style=&quot;text-align: left;&quot;&gt;T5 - Интеграция с микросервисом СМС отправки&lt;/span&gt;" vertex="1">
+          <mxGeometry height="80" width="180" x="-1870" y="-1120" as="geometry" />
+        </mxCell>
+        <mxCell id="wGroBH12Sy7-OgBsN0fJ-7" parent="3D7FDG2aXA9G618_Kong-1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;fontSize=18;" value="АБС" vertex="1">
+          <mxGeometry height="196.8" width="120" x="-2630" y="-1146.8" as="geometry" />
+        </mxCell>
+        <mxCell id="wGroBH12Sy7-OgBsN0fJ-8" parent="3D7FDG2aXA9G618_Kong-1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;fontSize=18;" value="Адаптер данных" vertex="1">
+          <mxGeometry height="180" width="120" x="-2630" y="-720" as="geometry" />
+        </mxCell>
+        <mxCell id="wGroBH12Sy7-OgBsN0fJ-9" parent="3D7FDG2aXA9G618_Kong-1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=10;fillColor=#f5f5f5;strokeColor=#666666;fontSize=18;fontStyle=1;align=center;rounded=0;fontColor=#333333;" value="Q1" vertex="1">
+          <mxGeometry height="74.4" width="810" x="-2500" y="-1240" as="geometry" />
+        </mxCell>
+        <mxCell id="wGroBH12Sy7-OgBsN0fJ-15" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" value="T3 - Разработка микросервиса&amp;nbsp;" vertex="1">
+          <mxGeometry height="60" width="280" x="-2070" y="-680" as="geometry" />
+        </mxCell>
+        <mxCell id="zrg41f_QQqAudLmBlYZV-3" parent="3D7FDG2aXA9G618_Kong-1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=10;fillColor=#f5f5f5;strokeColor=#666666;fontSize=18;fontStyle=1;align=center;rounded=0;fontColor=#333333;" value="Q2" vertex="1">
+          <mxGeometry height="74.4" width="800" x="-1690" y="-1240" as="geometry" />
+        </mxCell>
+        <mxCell id="zrg41f_QQqAudLmBlYZV-4" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#fff2cc;strokeColor=none;fontSize=24;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=5;rounded=0;" value="" vertex="1">
+          <mxGeometry height="180" width="3220" x="-2500" y="-303.2" as="geometry" />
+        </mxCell>
+        <mxCell id="zrg41f_QQqAudLmBlYZV-5" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#fff2cc;strokeColor=none;fontSize=24;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=5;rounded=0;" value="" vertex="1">
+          <mxGeometry height="196.8" width="3220" x="-2500" y="-520" as="geometry" />
+        </mxCell>
+        <mxCell id="zrg41f_QQqAudLmBlYZV-6" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=5;rounded=0;" value="T2 - Разработка микросервиса" vertex="1">
+          <mxGeometry height="50" width="390" x="-2480" y="-493.20000000000005" as="geometry" />
+        </mxCell>
+        <mxCell id="zrg41f_QQqAudLmBlYZV-8" parent="3D7FDG2aXA9G618_Kong-1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;fontSize=18;" value="СМС-микросервис" vertex="1">
+          <mxGeometry height="196.8" width="120" x="-2630" y="-520" as="geometry" />
+        </mxCell>
+        <mxCell id="zrg41f_QQqAudLmBlYZV-9" parent="3D7FDG2aXA9G618_Kong-1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;fontSize=18;" value="Депозитный микросервис" vertex="1">
+          <mxGeometry height="180" width="120" x="-2630" y="-303.20000000000005" as="geometry" />
+        </mxCell>
+        <mxCell id="zrg41f_QQqAudLmBlYZV-11" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" value="T4 - Разработка микросервиса" vertex="1">
+          <mxGeometry height="60" width="280" x="-1980" y="-247.00000000000006" as="geometry" />
+        </mxCell>
+        <mxCell id="zrg41f_QQqAudLmBlYZV-12" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#fff2cc;strokeColor=none;fontSize=24;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=5;rounded=0;" value="" vertex="1">
+          <mxGeometry height="180" width="3220" x="-2500" y="106.8" as="geometry" />
+        </mxCell>
+        <mxCell id="zrg41f_QQqAudLmBlYZV-13" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#fff2cc;strokeColor=none;fontSize=24;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=5;rounded=0;" value="" vertex="1">
+          <mxGeometry height="196.8" width="3220" x="-2500" y="-110" as="geometry" />
+        </mxCell>
+        <mxCell id="zrg41f_QQqAudLmBlYZV-15" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" value="&lt;span style=&quot;text-align: left;&quot;&gt;T9 - Доработка получения ставок и отправки заявки по депозитам&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="460" x="-1660" y="-41.599999999999994" as="geometry" />
+        </mxCell>
+        <mxCell id="zrg41f_QQqAudLmBlYZV-16" parent="3D7FDG2aXA9G618_Kong-1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;fontSize=18;" value="И-банк" vertex="1">
+          <mxGeometry height="196.8" width="120" x="-2630" y="-110" as="geometry" />
+        </mxCell>
+        <mxCell id="zrg41f_QQqAudLmBlYZV-17" parent="3D7FDG2aXA9G618_Kong-1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;fontSize=18;" value="Сайт" vertex="1">
+          <mxGeometry height="180" width="120" x="-2630" y="106.79999999999995" as="geometry" />
+        </mxCell>
+        <mxCell id="zrg41f_QQqAudLmBlYZV-18" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" value="T10 - Разработка раздела и отправки заявки в КЦ" vertex="1">
+          <mxGeometry height="90" width="220" x="-1400" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="zrg41f_QQqAudLmBlYZV-20" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#fff2cc;strokeColor=none;fontSize=24;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=5;rounded=0;" value="" vertex="1">
+          <mxGeometry height="180" width="3220" x="-2500" y="516.8" as="geometry" />
+        </mxCell>
+        <mxCell id="zrg41f_QQqAudLmBlYZV-21" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#fff2cc;strokeColor=none;fontSize=24;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=5;rounded=0;" value="" vertex="1">
+          <mxGeometry height="196.8" width="3220" x="-2500" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="zrg41f_QQqAudLmBlYZV-24" parent="3D7FDG2aXA9G618_Kong-1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;fontSize=18;" value="Внутр. КЦ" vertex="1">
+          <mxGeometry height="196.8" width="120" x="-2630" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="zrg41f_QQqAudLmBlYZV-25" parent="3D7FDG2aXA9G618_Kong-1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;fontSize=18;" value="Внешний КЦ" vertex="1">
+          <mxGeometry height="180" width="120" x="-2630" y="516.8" as="geometry" />
+        </mxCell>
+        <mxCell id="zrg41f_QQqAudLmBlYZV-27" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" value="T8 - Доработка: Получение файлов по SFTP" vertex="1">
+          <mxGeometry height="60" width="280" x="-1650" y="576.8" as="geometry" />
+        </mxCell>
+        <mxCell id="zrg41f_QQqAudLmBlYZV-7" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" value="&lt;span style=&quot;text-align: left;&quot;&gt;T6 - Доработка ПО КЦ&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="220" x="-1650" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="zrg41f_QQqAudLmBlYZV-28" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" value="T7 - Доработка: Отправка файлов по SFTP" vertex="1">
+          <mxGeometry height="60" width="280" x="-1690" y="-680" as="geometry" />
+        </mxCell>
+        <mxCell id="zrg41f_QQqAudLmBlYZV-29" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" value="T15 - Развертывание решений в кластере и тестирование" vertex="1">
+          <mxGeometry height="1350" width="220" x="-1150" y="-690" as="geometry" />
+        </mxCell>
+        <mxCell id="hpf4RbszD_CUDX5GVdRq-0" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#fff2cc;strokeColor=none;fontSize=24;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=5;rounded=0;" value="" vertex="1">
+          <mxGeometry height="196.8" width="3220" x="-2500" y="-930" as="geometry" />
+        </mxCell>
+        <mxCell id="hpf4RbszD_CUDX5GVdRq-2" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" value="&lt;span style=&quot;text-align: left;&quot;&gt;T12 - Развертывание кластера Kafka, настройка топиков&lt;/span&gt;" vertex="1">
+          <mxGeometry height="80" width="240" x="-2480" y="-890" as="geometry" />
+        </mxCell>
+        <mxCell id="hpf4RbszD_CUDX5GVdRq-3" parent="3D7FDG2aXA9G618_Kong-1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;fontSize=14;" value="Инфраструктура и ИБ (DevOps)" vertex="1">
+          <mxGeometry height="196.8" width="120" x="-2630" y="-930" as="geometry" />
+        </mxCell>
+        <mxCell id="hpf4RbszD_CUDX5GVdRq-5" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" value="&lt;span style=&quot;text-align: left;&quot;&gt;T13 -&amp;nbsp;&lt;/span&gt;Подготовка SFTP-сервера в DMZ" vertex="1">
+          <mxGeometry height="80" width="240" x="-1950" y="-890" as="geometry" />
+        </mxCell>
+        <mxCell id="hpf4RbszD_CUDX5GVdRq-6" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" value="&lt;span style=&quot;text-align: left;&quot;&gt;T14 -&amp;nbsp;&lt;/span&gt;Настройка георезервирования (2 ЦОД) и нагрузочное/интеграционное тестирование" vertex="1">
+          <mxGeometry height="140" width="210" x="-1380" y="-905" as="geometry" />
+        </mxCell>
+        <mxCell id="AgPbsUHlpbFeUWwMnvtr-0" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" value="&lt;span style=&quot;text-align: left;&quot;&gt;T16 -&amp;nbsp;&lt;/span&gt;публикация и вычитывание ставок в Kafka" vertex="1">
+          <mxGeometry height="60" width="360" x="-2050" y="-1025" as="geometry" />
+        </mxCell>
+        <mxCell id="AgPbsUHlpbFeUWwMnvtr-1" parent="3D7FDG2aXA9G618_Kong-1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=10;fillColor=#f5f5f5;strokeColor=#666666;fontSize=18;fontStyle=1;align=center;rounded=0;fontColor=#333333;" value="Q3" vertex="1">
+          <mxGeometry height="74.4" width="800" x="-890" y="-1241" as="geometry" />
+        </mxCell>
+        <mxCell id="AgPbsUHlpbFeUWwMnvtr-2" parent="3D7FDG2aXA9G618_Kong-1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=10;fillColor=#f5f5f5;strokeColor=#666666;fontSize=18;fontStyle=1;align=center;rounded=0;fontColor=#333333;" value="Q4" vertex="1">
+          <mxGeometry height="74.4" width="800" x="-90" y="-1240" as="geometry" />
+        </mxCell>
+        <mxCell id="AgPbsUHlpbFeUWwMnvtr-3" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=5;rounded=0;" value="T17 — Авторасчёт ставок с интеграцией ключевой ставки ЦБ РФ" vertex="1">
+          <mxGeometry height="80" width="440" x="-750" y="-1100" as="geometry" />
+        </mxCell>
+        <mxCell id="AgPbsUHlpbFeUWwMnvtr-4" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=5;rounded=0;" value="T18 — Автоматическое открытие депозитов в АБС онлайн и при оформлении в отделении (без участия бэк-офиса)" vertex="1">
+          <mxGeometry height="90" width="460" x="-160" y="-1105" as="geometry" />
+        </mxCell>
+        <mxCell id="AgPbsUHlpbFeUWwMnvtr-5" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=5;rounded=0;" value="T19 — Обратная интеграция заявок от партнёрского КЦ через SFTP (приём и загрузка в АБС)" vertex="1">
+          <mxGeometry height="80" width="440" x="-550" y="-660" as="geometry" />
+        </mxCell>
+        <mxCell id="AgPbsUHlpbFeUWwMnvtr-6" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=5;rounded=0;" value="T19 — Отправка оформленных заявок в банк по SFTP" vertex="1">
+          <mxGeometry height="80" width="440" x="-550" y="566.8" as="geometry" />
+        </mxCell>
+        <mxCell id="Milestone_IBank_Q4" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=5;rounded=0;" value="T20 — Переход на мгновенное автооткрытие вклада в И-банке (без ручного подтверждения бэк-офисом)" vertex="1">
+          <mxGeometry height="80" width="460" x="-160" y="-50" as="geometry" />
+        </mxCell>
+        <mxCell id="Milestone_MVP_Line" edge="1" parent="3D7FDG2aXA9G618_Kong-1" style="endArrow=none;dashed=1;html=1;dashPattern=8 8;strokeWidth=3;strokeColor=#d79b00;">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="-890" y="-1250" as="sourcePoint" />
+            <mxPoint x="-890" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Milestone_MVP_Badge" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=2;fontSize=14;fontStyle=1;" value="MVP&#xa;(6 мес.)" vertex="1">
+          <mxGeometry height="90" width="110" x="-945" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="Milestone_Goal_Line" edge="1" parent="3D7FDG2aXA9G618_Kong-1" style="endArrow=none;dashed=1;html=1;dashPattern=8 8;strokeWidth=4;strokeColor=#82b366;">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="720" y="-1250" as="sourcePoint" />
+            <mxPoint x="720" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Milestone_Goal_Diamond" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=3;fontSize=15;fontStyle=1;" value="ЦЕЛЬ&#xa;ГОДА" vertex="1">
+          <mxGeometry height="100" width="110" x="665" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="Milestone_Goal_Card" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontSize=16;fontStyle=1;align=left;spacing=10;" value="ГОДОВАЯ ЦЕЛЬ (Q4):&#xa;Полностью автоматическое открытие депозитов онлайн (И-банк) и при оформлении в отделении без участия бэк-офиса" vertex="1">
+          <mxGeometry height="110" width="420" x="330" y="-1370" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

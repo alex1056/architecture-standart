@@ -1,0 +1,111 @@
+@startuml
+title Банк Стандарт — Диаграмма контекста (Решение / To-Be)
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+LAYOUT_TOP_DOWN()
+LAYOUT_WITH_LEGEND()
+
+Person(newClient, "Новый клиент", "Неавторизованный пользователь сайта (UC1, UC2, UC7)")
+Person(client, "Действующий клиент", "Авторизованный пользователь И-банка (UC4)")
+
+Person(front, "Фронт-офис", "Сотрудники отделений банка (UC5, UC7)")
+Person(back, "Бэк-офис", "Менеджеры депозитного направления (UC5, UC6)")
+Person(creditDepartment, "Отдел кредитования", "Оценка рисков и актуализация ставок (UC5)")
+
+System(depositSolution, "Платформа дистанционного оформления и учета депозитов", "Внутренний контур банка: Сайт, Интернет-банк, микросервисы и АБС")
+
+System_Ext(callCenter, "Колл-центр (ПО и операторы)", "Обработка заявок с сайта и фиксация спец. условий (UC3)")
+System_Ext(smsGw, "СМС-шлюз", "Внешний провайдер отправки СМС-кодов и уведомлений (UC4, UC6)")
+
+' Взаимодействия клиентов (UC1, UC2, UC4, UC7)
+Rel(newClient, depositSolution, "Просмотр ставок и подача заявки на сайте (UC1, UC2)")
+Rel(newClient, front, "Визит в отделение для идентификации личности (UC7)")
+Rel(client, depositSolution, "Просмотр персональных ставок и открытие депозита (UC4)")
+
+' Взаимодействия с КЦ (UC2, UC3)
+Rel(depositSolution, callCenter, "Передача заявки с сайта")
+BiRel(callCenter, newClient, "Звонок клиенту, согласование спец. условий (UC3)")
+Rel(callCenter, depositSolution, "Передача заявки с зафиксированными условиями (UC3)")
+
+' Взаимодействия сотрудников банка (UC5, UC6, UC7)
+Rel(front, depositSolution, "Просмотр ставок и занесение данных идентификации (UC5, UC7)")
+Rel(back, depositSolution, "Согласование ставок и подтверждение заявок на депозит (UC5, UC6)")
+Rel(creditDepartment, depositSolution, "Актуализация ставок с учетом кредитного риска (UC5)")
+
+' Внешние интеграции
+Rel(depositSolution, smsGw, "Отправка СМС-кодов и уведомлений о ставке/открытии (UC4, UC6)")
+
+@enduml
+
+
+
+'@startuml
+'title Банк Стандарт диаграмма контекста
+'
+'top to bottom direction
+'
+'!includeurl https://raw.githubusercontent.com/RicardoNiepel/C4-PlantUML/master/C4_Component.puml
+'
+'Person(client, "Клиент", "Клиент банка")
+'
+'Enterprise_Boundary(bank, "Банк Стандарт") {
+'Person(front, "Фронт офис", "Сотрудники фронт офиса")
+'Person(back, "Бэк офис", "Сотрудники бэк офиса")
+'Person(creditDepartment, "Отдел кредитования", "Сотрудники отдела кредитования")
+'System(ABS, "Автоматизированная банковская система", "Система управления банковскими активами")
+'}
+'
+'System_Ext(smsGw, "СМС-шлюз", "Внешнее API для отправки СМС")
+'System_Ext(callCenter, "Колл-центр", "Внешнее ПО и организация для работы с заявками")
+'
+'Rel(callCenter,front,"Работа с заявкой на открытие депозита")
+'Rel(client,callCenter,"Подача заявки на депозит через КЦ")
+'Rel(client,front,"Подача заявки на депозит через визит в отделение банка")
+'BiRel(front,back,"Уточнение ставки депозита")
+'BiRel(back, creditDepartment, "Уточнение и согласование кредитного риска")
+'
+'Rel(back,ABS,"Открытие депозита")
+'Rel(ABS,smsGw,"Отправка СМС о ставке и открытии депозита")
+'
+'@enduml
+'@startuml
+'title Банк Стандарт — Диаграмма контекста (As-Is)
+'
+'!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+'
+'LAYOUT_TOP_DOWN()
+'LAYOUT_WITH_LEGEND()
+'
+'Person(client, "Клиент", "Физическое лицо, желающее открыть депозит")
+'
+'Enterprise_Boundary(bank, "Банк Стандарт") {
+'    Person(front, "Фронт-офис", "Сотрудники отделений банка")
+'    Person(back, "Бэк-офис", "Сотрудники депозитного направления")
+'    Person(creditDepartment, "Отдел кредитования", "Оценка кредитного риска и расчет ставок")
+'
+'    System(ABS, "АБС", "Автоматизированная банковская система")
+'}
+'
+'System_Ext(callCenter, "Колл-центр", "ПО и операторы колл-центра")
+'System_Ext(smsGw, "СМС-шлюз", "Внешний провайдер отправки СМС")
+'System_Ext(cbr, "Центробанк (ЦБ РФ)", "Источник ключевой ставки / ставки рефинансирования")
+'
+'' Взаимодействия клиента
+'Rel(client, callCenter, "Звонок для уточнения условий депозита")
+'Rel(client, front, "Визит в отделение для подачи заявки и подписания документов")
+'
+'' Интеграции и работа в системах
+'Rel(callCenter, ABS, "Передача предварительного обращения")
+'Rel(front, ABS, "Создание депозита и загрузка подписанных документов")
+'Rel(back, ABS, "Обработка заявок из КЦ и фиксация ставки")
+'Rel(creditDepartment, ABS, "Анализ кредитного риска по клиенту и портфелю")
+'Rel(ABS, smsGw, "Отправка СМС-оповещения об утвержденной ставке")
+'
+'' Взаимодействие с ЦБ и внутреннее согласование (почта / Excel)
+'Rel(cbr, creditDepartment, "Публикация ставки рефинансирования")
+'BiRel(creditDepartment, back, "Передача ставок и рисков (почта / Excel)")
+'BiRel(front, back, "Запрос и получение ставки по клиенту (почта)")
+'
+'@enduml
+

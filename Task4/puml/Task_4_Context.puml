@@ -1,0 +1,32 @@
+@startuml
+title Банк Стандарт — Диаграмма контекста (Передача ставок в КЦ / MVP)
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+LAYOUT_TOP_DOWN()
+LAYOUT_WITH_LEGEND()
+
+Person(client, "Клиент", "Обращается в кол-центр за консультацией по вкладам")
+Person(back, "Бэк-офис и отдел кредитования", "Актуализируют и согласуют ставки по депозитам")
+
+Enterprise_Boundary(bank, "Банк Стандарт") {
+    Person(internalCcAgent, "Сотрудник внутреннего КЦ", "Консультирует клиентов по актуальным ставкам (UC1)")
+    System(bankSystem, "Платформа управления ставками и адаптер данных", "АБС, брокер сообщений и кеширующий адаптер данных")
+}
+
+System_Ext(internalCcSoft, "ПО внутреннего кол-центра", "Информационная система операторов КЦ банка (UC1)")
+System_Ext(partnerCcSoft, "ПО партнёрского кол-центра", "Внешняя система партнёрского КЦ (UC2)")
+Person_Ext(partnerCcAgent, "Сотрудник партнёрского КЦ", "Консультирует клиентов при перегрузке основного КЦ (UC2)")
+
+Rel(client, internalCcAgent, "Звонок для консультации по депозитам")
+Rel(client, partnerCcAgent, "Звонок (при перегрузке основного КЦ)")
+
+Rel(back, bankSystem, "Обновление и утверждение ставок по депозитам")
+
+Rel(internalCcSoft, bankSystem, "Периодический запрос актуальных ставок (UC1)", "HTTPS / REST")
+Rel(internalCcAgent, internalCcSoft, "Просмотр ставок в рабочем интерфейсе (UC1)")
+
+Rel(bankSystem, partnerCcSoft, "Передача текстового файла с актуальными ставками (UC2)", "SFTP")
+Rel(partnerCcAgent, partnerCcSoft, "Просмотр ставок в партнёрском ПО (UC2)")
+
+@enduml
