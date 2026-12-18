@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36">
   <diagram id="1zcTAVt1k4KSup7FvAfL" name="Roadmap">
-    <mxGraphModel dx="7339" dy="5785" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3300" pageHeight="2339" math="0" shadow="0">
+    <mxGraphModel dx="6727" dy="5263" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3300" pageHeight="2339" math="0" shadow="0">
       <root>
         <mxCell id="3D7FDG2aXA9G618_Kong-0" />
         <mxCell id="3D7FDG2aXA9G618_Kong-1" parent="3D7FDG2aXA9G618_Kong-0" />
@@ -115,17 +115,41 @@
         <mxCell id="AgPbsUHlpbFeUWwMnvtr-2" parent="3D7FDG2aXA9G618_Kong-1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=10;fillColor=#f5f5f5;strokeColor=#666666;fontSize=18;fontStyle=1;align=center;rounded=0;fontColor=#333333;" value="Q4" vertex="1">
           <mxGeometry height="74.4" width="800" x="-90" y="-1240" as="geometry" />
         </mxCell>
-        <mxCell id="AgPbsUHlpbFeUWwMnvtr-3" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" value="&lt;code dir=&quot;ltr&quot; class=&quot;KDcb0c&quot; style=&quot;margin: 0px; border-bottom: 0.909091px solid rgb(240, 242, 245);&quot; aria-owns=&quot;action-menu-parent-container&quot;&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 16px;&quot;&gt;T17 — Авторасчёт ставок с интеграцией ключевой ставки ЦБ РФ&lt;/font&gt;&lt;/code&gt;&lt;div tabindex=&quot;0&quot; aria-hidden=&quot;true&quot; style=&quot;font-family: &amp;quot;Google Sans&amp;quot;, Arial, sans-serif; font-size: 16px; margin: -1px; border-bottom: 0px rgb(22, 23, 26);&quot;&gt;&lt;/div&gt;&lt;div tabindex=&quot;0&quot; aria-hidden=&quot;true&quot; style=&quot;font-family: &amp;quot;Google Sans&amp;quot;, Arial, sans-serif; font-size: 16px; margin: -1px; border-bottom: 0px rgb(22, 23, 26);&quot;&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="80" width="440" x="-640" y="-1100" as="geometry" />
+        <mxCell id="AgPbsUHlpbFeUWwMnvtr-3" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=5;rounded=0;" value="T17 — Авторасчёт ставок с интеграцией ключевой ставки ЦБ РФ" vertex="1">
+          <mxGeometry height="80" width="440" x="-750" y="-1100" as="geometry" />
         </mxCell>
-        <mxCell id="AgPbsUHlpbFeUWwMnvtr-4" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" value="&lt;code dir=&quot;ltr&quot; class=&quot;KDcb0c&quot; style=&quot;margin: 0px; border-bottom: 0.909091px solid rgb(240, 242, 245);&quot; aria-owns=&quot;action-menu-parent-container&quot;&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 16px;&quot;&gt;T18 —&amp;nbsp;&lt;/font&gt;&lt;/code&gt;Автоматическое открытие депозитов в АБС (отказ от ручного подтверждения менеджером бэк-офиса&lt;div tabindex=&quot;0&quot; aria-hidden=&quot;true&quot; style=&quot;font-family: &amp;quot;Google Sans&amp;quot;, Arial, sans-serif; font-size: 16px; margin: -1px; border-bottom: 0px rgb(22, 23, 26);&quot;&gt;&lt;/div&gt;&lt;div tabindex=&quot;0&quot; aria-hidden=&quot;true&quot; style=&quot;font-family: &amp;quot;Google Sans&amp;quot;, Arial, sans-serif; font-size: 16px; margin: -1px; border-bottom: 0px rgb(22, 23, 26);&quot;&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="80" width="440" x="-80" y="-1100" as="geometry" />
+        <mxCell id="AgPbsUHlpbFeUWwMnvtr-4" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=5;rounded=0;" value="T18 — Автоматическое открытие депозитов в АБС онлайн и при оформлении в отделении (без участия бэк-офиса)" vertex="1">
+          <mxGeometry height="90" width="460" x="-160" y="-1105" as="geometry" />
         </mxCell>
-        <mxCell id="AgPbsUHlpbFeUWwMnvtr-5" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;fontFamily=Helvetica;" value="&lt;font face=&quot;Helvetica&quot;&gt;&lt;code dir=&quot;ltr&quot; class=&quot;KDcb0c&quot; style=&quot;margin: 0px; border-bottom: 0.909091px solid rgb(240, 242, 245);&quot; aria-owns=&quot;action-menu-parent-container&quot;&gt;&lt;font style=&quot;&quot;&gt;T19 —&amp;nbsp;&lt;/font&gt;&lt;/code&gt;&lt;code dir=&quot;ltr&quot; class=&quot;KDcb0c&quot; style=&quot;margin: 0px; border-bottom: 0.909091px solid rgb(240, 242, 245);&quot; aria-owns=&quot;action-menu-parent-container&quot;&gt;Обратная интеграция заявок от партнёрского КЦ через SFTP (приём и загрузка в АБС)&lt;/code&gt;&lt;/font&gt;&lt;div tabindex=&quot;0&quot; aria-hidden=&quot;true&quot; style=&quot;font-size: 16px; margin: -1px; border-bottom: 0px rgb(22, 23, 26);&quot;&gt;&lt;/div&gt;&lt;div tabindex=&quot;0&quot; aria-hidden=&quot;true&quot; style=&quot;font-size: 16px; margin: -1px; border-bottom: 0px rgb(22, 23, 26);&quot;&gt;&lt;/div&gt;&lt;div tabindex=&quot;0&quot; aria-hidden=&quot;true&quot; style=&quot;font-size: 16px; margin: -1px; border-bottom: 0px rgb(22, 23, 26);&quot;&gt;&lt;/div&gt;&lt;div tabindex=&quot;0&quot; aria-hidden=&quot;true&quot; style=&quot;font-size: 16px; margin: -1px; border-bottom: 0px rgb(22, 23, 26);&quot;&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="80" width="440" x="-170" y="-660" as="geometry" />
+        <mxCell id="AgPbsUHlpbFeUWwMnvtr-5" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=5;rounded=0;" value="T19 — Обратная интеграция заявок от партнёрского КЦ через SFTP (приём и загрузка в АБС)" vertex="1">
+          <mxGeometry height="80" width="440" x="-550" y="-660" as="geometry" />
         </mxCell>
-        <mxCell id="AgPbsUHlpbFeUWwMnvtr-6" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;fontFamily=Helvetica;" value="&lt;font face=&quot;Helvetica&quot;&gt;&lt;code dir=&quot;ltr&quot; class=&quot;KDcb0c&quot; style=&quot;margin: 0px; border-bottom: 0.909091px solid rgb(240, 242, 245);&quot; aria-owns=&quot;action-menu-parent-container&quot;&gt;&lt;font style=&quot;&quot;&gt;T19 —&amp;nbsp;&lt;/font&gt;&lt;/code&gt;&lt;code dir=&quot;ltr&quot; class=&quot;KDcb0c&quot; style=&quot;margin: 0px; border-bottom: 0.909091px solid rgb(240, 242, 245);&quot; aria-owns=&quot;action-menu-parent-container&quot;&gt;Обратная интеграция заявок от партнёрского КЦ через SFTP (приём и загрузка в АБС)&lt;/code&gt;&lt;/font&gt;&lt;div tabindex=&quot;0&quot; aria-hidden=&quot;true&quot; style=&quot;font-size: 16px; margin: -1px; border-bottom: 0px rgb(22, 23, 26);&quot;&gt;&lt;/div&gt;&lt;div tabindex=&quot;0&quot; aria-hidden=&quot;true&quot; style=&quot;font-size: 16px; margin: -1px; border-bottom: 0px rgb(22, 23, 26);&quot;&gt;&lt;/div&gt;&lt;div tabindex=&quot;0&quot; aria-hidden=&quot;true&quot; style=&quot;font-size: 16px; margin: -1px; border-bottom: 0px rgb(22, 23, 26);&quot;&gt;&lt;/div&gt;&lt;div tabindex=&quot;0&quot; aria-hidden=&quot;true&quot; style=&quot;font-size: 16px; margin: -1px; border-bottom: 0px rgb(22, 23, 26);&quot;&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="80" width="440" x="-170" y="566.8" as="geometry" />
+        <mxCell id="AgPbsUHlpbFeUWwMnvtr-6" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=5;rounded=0;" value="T19 — Отправка оформленных заявок в банк по SFTP" vertex="1">
+          <mxGeometry height="80" width="440" x="-550" y="566.8" as="geometry" />
+        </mxCell>
+        <mxCell id="Milestone_IBank_Q4" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=5;rounded=0;" value="T20 — Переход на мгновенное автооткрытие вклада в И-банке (без ручного подтверждения бэк-офисом)" vertex="1">
+          <mxGeometry height="80" width="460" x="-160" y="-50" as="geometry" />
+        </mxCell>
+        <mxCell id="Milestone_MVP_Line" edge="1" parent="3D7FDG2aXA9G618_Kong-1" style="endArrow=none;dashed=1;html=1;dashPattern=8 8;strokeWidth=3;strokeColor=#d79b00;">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="-890" y="-1250" as="sourcePoint" />
+            <mxPoint x="-890" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Milestone_MVP_Badge" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=2;fontSize=14;fontStyle=1;" value="MVP&#xa;(6 мес.)" vertex="1">
+          <mxGeometry height="90" width="110" x="-945" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="Milestone_Goal_Line" edge="1" parent="3D7FDG2aXA9G618_Kong-1" style="endArrow=none;dashed=1;html=1;dashPattern=8 8;strokeWidth=4;strokeColor=#82b366;">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="720" y="-1250" as="sourcePoint" />
+            <mxPoint x="720" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Milestone_Goal_Diamond" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=3;fontSize=15;fontStyle=1;" value="ЦЕЛЬ&#xa;ГОДА" vertex="1">
+          <mxGeometry height="100" width="110" x="665" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="Milestone_Goal_Card" parent="3D7FDG2aXA9G618_Kong-1" style="shape=rect;rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontSize=16;fontStyle=1;align=left;spacing=10;" value="ГОДОВАЯ ЦЕЛЬ (Q4):&#xa;Полностью автоматическое открытие депозитов онлайн (И-банк) и при оформлении в отделении без участия бэк-офиса" vertex="1">
+          <mxGeometry height="110" width="420" x="330" y="-1370" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

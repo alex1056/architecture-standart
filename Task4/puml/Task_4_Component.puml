@@ -1,0 +1,53 @@
+@startuml
+title Банк Стандарт — Диаграмма компонентов: Общий адаптер данных (C4 Level 3)
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+LAYOUT_TOP_DOWN()
+LAYOUT_WITH_LEGEND()
+
+' Внешние по отношению к адаптеру контейнеры
+ContainerQueue(qRefData, "Очередь справочников и ставок", "Apache Kafka Topic", "События обновления ставок и справочников из АБС")
+ContainerDb(adapterDb, "БД кеша (справочники и ставки)", "MS SQL / Oracle", "Хранение общих/персональных ставок и справочников платежей")
+Container(sftpServer, "SFTP-сервер", "OpenSSH / SFTP (DMZ)", "Файловый обмен с партнёрским КЦ")
+
+Container(site, "Корпоративный сайт", "Web App")
+Container(ibankApp, "Веб-приложение И-банка", "ASP.NET MVC 4.5")
+Container(depositMs, "Депозитный сервис", "Microservice")
+System_Ext(internalCcSoft, "ПО внутреннего кол-центра", "REST API")
+
+Container_Boundary(dataAdapter, "Общий адаптер данных (Microservice)") {
+
+    Component(kafkaConsumer, "Kafka Consumer", "Kafka Client", "Вычитывает события обновления общих/персональных ставок и справочников из топика")
+
+    Component(coreService, "Сервисный слой (Business Logic)", "Service Layer", "Валидирует и обрабатывает данные, управляет кешем, инициирует выгрузку SFTP при изменении общих ставок")
+
+    Component(restControllers, "REST API Контроллеры", "REST Controllers + Auth Filter", "Отдают по HTTPS/REST общие/персональные ставки и справочники платежей с проверкой прав потребителя")
+
+    Component(fileGenerator, "Генератор файлов ставок", "CSV/XML Builder", "Формирует текстовый файл со ставками в формате партнёрского КЦ")
+
+    Component(sftpClient, "SFTP-клиент", "SFTP / SSH Client", "Загружает файл на SFTP-сервер по SSH-ключам (через .tmp) с поддержкой повторных попыток (Retry)")
+
+    Component(dbRepository, "Компонент доступа к БД", "Repository / ORM", "Выполняет чтение и запись ставок и справочников в БД кеша")
+}
+
+' Поток обновления данных из Kafka
+Rel(qRefData, kafkaConsumer, "Чтение событий обновления", "Kafka Protocol")
+Rel(kafkaConsumer, coreService, "Передача дельты ставок и справочников")
+Rel(coreService, dbRepository, "Сохранение актуальных данных")
+Rel(dbRepository, adapterDb, "Запись и чтение данных", "SQL")
+
+' Поток выгрузки на SFTP для партнёрского КЦ
+Rel(coreService, fileGenerator, "Триггер формирования файла (при изменении общих ставок)")
+Rel(fileGenerator, sftpClient, "Передача сформированного файла")
+Rel(sftpClient, sftpServer, "Атомарная загрузка файла (.tmp -> .csv)", "SFTP (SSH Keys)")
+
+' Входящие REST-запросы от потребителей
+Rel(site, restControllers, "Запрос общих ставок", "HTTPS / REST")
+Rel(internalCcSoft, restControllers, "Периодический запрос общих ставок", "HTTPS / REST")
+Rel(ibankApp, restControllers, "Запрос справочников для платежей (<1 сек)", "HTTPS / REST")
+Rel(depositMs, restControllers, "Запрос общих и персональных ставок", "HTTPS / REST")
+
+Rel(restControllers, coreService, "Запрос данных")
+
+@enduml
